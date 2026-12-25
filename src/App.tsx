@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { ClapTrack } from "./features/clap/ClapTrack";
 import { ALL_SLOTS, type Slot } from "./features/clap/drums";
 import { SettingsExtras } from "./features/settings/SettingsExtras";
@@ -11,9 +11,6 @@ const STORAGE = {
   sensitivity: `${appConfig.storagePrefix}:sensitivity`,
 };
 
-function readString(key: string, fallback: string): string {
-  return localStorage.getItem(key) ?? fallback;
-}
 function readNumber(key: string, fallback: number): number {
   const raw = localStorage.getItem(key);
   if (raw === null) return fallback;
@@ -26,7 +23,7 @@ function readSlot(key: string, fallback: Slot): Slot {
 }
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => readString(STORAGE.room, "default"));
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [slot, setSlot] = useState<Slot>(() => readSlot(STORAGE.slot, "kick"));
   const [sensitivity, setSensitivity] = useState(() =>
     Math.max(0.5, Math.min(3, readNumber(STORAGE.sensitivity, 1))),

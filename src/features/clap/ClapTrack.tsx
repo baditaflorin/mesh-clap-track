@@ -239,9 +239,9 @@ export function ClapTrack({ roomId, slot, sensitivity }: Props) {
 
       {peers === 0 && (
         <p className="clap-solo-hint">
-          You&rsquo;re the only phone here. Open this page on another phone (or a second browser
-          tab) in the same room to build the beat together — pick a different drum on each in ⚙
-          Settings, or use 📡 to share a join link.
+          You&rsquo;re the only phone here. Tap Invite and scan the code with another phone (or open
+          a second browser tab) to build the beat together — pick a different drum on each in ⚙
+          Settings.
         </p>
       )}
 
